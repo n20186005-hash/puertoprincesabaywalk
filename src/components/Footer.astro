@@ -68,7 +68,7 @@ const f = t.footer;
         <ul class="space-y-3 text-sm text-white/60">
           <li class="flex items-start gap-2">
             <Icon name="clock" size={16} class="text-white/40 mt-0.5 shrink-0" />
-            <span>{attraction.hours.display}</span>
+            <span>{t.hero.hours}</span>
           </li>
           <li class="flex items-start gap-2">
             <Icon name="pin" size={16} class="text-white/40 mt-0.5 shrink-0" />
@@ -76,7 +76,7 @@ const f = t.footer;
           </li>
           <li class="flex items-start gap-2">
             <Icon name="ticket" size={16} class="text-white/40 mt-0.5 shrink-0" />
-            <span>{t.tickets?.free || 'Free'} · {attraction.priceRange}</span>
+            <span>{t.tickets.free}</span>
           </li>
           <li>
             <a

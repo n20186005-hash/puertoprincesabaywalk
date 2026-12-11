@@ -180,7 +180,7 @@ export const nature: NearbyPlace[] = [
         transport: "乘车到沙邦村，再向当地游客服务点询问步道入口与向导安排。",
         visit: "穿防滑鞋，使用工作人员根据当天潮汐和天气推荐的路线。",
         photoTip: "找稳固站位，把下落的水流和岩石纹理放在同一画面。",
-        hours: "雨后或接近高潮时，到沙邦游客服务点询问步道通行情况。",
+        hours: "雨后或接近满潮时，到沙邦游客服务点询问步道通行情况。",
         admission: "离开村庄前问清当天通行费用及向导收费。",
         route: [
           "在沙邦找到沿海步道入口。",
@@ -530,7 +530,7 @@ export const nature: NearbyPlace[] = [
         transport: "Bumiyahe mula Puerto Princesa patungong Sabang at gamitin ang minarkahang hintuan sa Barangay Buenavista.",
         visit: "Magdala ng largabista para makilala ang mga isla at gamitin ang itinakdang hintuan na malayo sa dumaraang sasakyan.",
         photoTip: "Gumamit ng malapad na kuha para sa hugis ng look at lenteng pangmalayuan para sa balangkas ng mga isla.",
-        hours: "Magtanong sa sangguniang pangturismo ng lungsod bago pumunta nang napakaaga o gabi na.",
+        hours: "Magtanong sa tanggapan ng turismo ng lungsod bago pumunta nang napakaaga o gabi na.",
         admission: "Alamin kung may bayad sa tanawan. Hiwalay ang singil sa pagkain at pasalubong.",
         route: [
           "Huminto sa minarkahang pasukan.",
@@ -596,7 +596,7 @@ export const nature: NearbyPlace[] = [
         name: "费洛米纳岛",
         lead: "安排专船，前往普林塞萨港西北的一座小珊瑚礁岛。",
         highlights: "这里的主要活动是浮潜和潜水。市旅游指南介绍，从沙邦乘船约需一小时，应给往返航程和试穿装备留出时间。",
-        transport: "先到沙邦港，联系合资格的运营方安排前往费洛米纳岛的船只，问清确切登船地点。",
+        transport: "先到沙邦港，联系有资质的运营方安排前往费洛米纳岛的船只，问清确切登船地点。",
         visit: "请向导根据海况选择入水点，脚蹼始终与珊瑚礁保持距离。",
         photoTip: "靠近岛时，从船上座位拍岛的轮廓。只在向导允许的区域拍摄水下珊瑚礁。",
         hours: "长途坐车去港口前，先联系船家确认航行时间和景点通行情况。",

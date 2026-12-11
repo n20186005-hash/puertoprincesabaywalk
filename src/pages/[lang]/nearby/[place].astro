@@ -9,6 +9,7 @@ import { languagesList } from '../../../i18n/ui';
 import { nearbyPlaces, nearbyTitle, placeMap } from '../../../data/nearby';
 import { nearbyLabels } from '../../../data/nearby-labels';
 import { southDetails, southeastPlan, southDetailLabels } from '../../../data/south-detail';
+import { visitAddress, visitOperator } from '../../../data/visit-location';
 import { visitGuides, visitLabels } from '../../../data/visit-guides';
 import { southRouteCopy, southRouteHref, southRouteStops } from '../../../data/south-route';
 import type { TopicLang } from '../../../data/topics';
@@ -39,12 +40,13 @@ const guide = visitGuides[place.slug][lang];
 const visit = visitLabels[lang];
 const mapLabel = `${detailLabels.map} · ${copy.name}`;
 const isCoastalBeach = place.slug === 'inagawan-beach' || place.slug === 'kamuning-beach';
+const address = visitAddress(place.address, lang);
 const facts = [
   [visit.name, copy.name],
-  [labels.address, place.address],
-  [labels.operator, place.operator],
+  [labels.address, address],
+  [labels.operator, visitOperator(place.operator, lang)],
 ];
-const answers = [place.address, copy.transport, copy.hours, copy.admission, copy.visit];
+const answers = [address, copy.transport, copy.hours, copy.admission, copy.visit];
 const faq = [
   ...labels.faq.map((q, index) => ({ q, a: answers[index] })),
   ...(southCopy ? [{ q: southCopy.question, a: southCopy.answer }] : []),
@@ -180,7 +182,7 @@ const jsonLd = [
       </section>
       <section>
         <h2 class="text-2xl font-semibold mb-3">{visit.directions}</h2>
-        <address class="not-italic text-charcoal/80 mb-2">{place.address}</address>
+        <address class="not-italic text-charcoal/80 mb-2">{address}</address>
         <a class="text-ocean underline" href={map}>{mapLabel}</a>
       </section>
       <section>

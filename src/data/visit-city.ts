@@ -236,7 +236,7 @@ export const cityVisit = {
       'Pinangangasiwaan ng Natural Resources Development Corporation ang sentro. Sa pasukan o sa Tanggapan ng Turismo alamin ang oras ng paglilibot, pagpasok at kasalukuyang bayad.',
       'Ihambing ang paliwanag para sa buwayang tubig-alat at buwayang Pilipino na nabubuhay sa sariwang tubig. Basahin ang pangalan at paliwanag sa pangangalaga ng bawat uri bago tumingin mula sa itinakdang daanan.',
       'Pumili ng matutuluyan sa rutang patimog papuntang Irawan kung maaga kang bibisita. Maginhawa rin ang sentro kung bahagi ito ng mas mahabang lakad.',
-      ['Ano ang sasabihin ko sa drayber ng jeep?', 'Sabihin ang crocodile farm o wildlife center sa Irawan, sa South Road. Alamin kung saan ka ibababa bago sumakay.'],
+      ['Ano ang sasabihin ko sa drayber ng jeep?', 'Sabihin na sa sentro ng mga buwaya o sa sentro ng pangangalaga ng mga ligaw na hayop sa Irawan, sa South Road, ka bababa. Alamin kung saan ka ibababa bago sumakay.'],
       ['Maaari bang maglakad nang mag-isa sa mga kulungan?', 'Itanong kung saan kailangan ng gabay. Sundin ang kawani at gamitin ang daanan ng mga bisita sa likod ng harang.']),
     zh: visit('到伊拉万的游客入口先问开放范围和下一场导览。观察完鳄鱼围栏、读过物种标牌，再去当天开放的自然公园区域。',
       '保护中心由自然资源开发公司管理。导览、通行及当期费用可向游客入口或市旅游办公室查询。',
