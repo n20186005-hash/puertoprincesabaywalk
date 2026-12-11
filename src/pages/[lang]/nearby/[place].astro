@@ -9,6 +9,7 @@ import { languagesList } from '../../../i18n/ui';
 import { nearbyPlaces, nearbyTitle, placeMap } from '../../../data/nearby';
 import { nearbyLabels } from '../../../data/nearby-labels';
 import { southDetails, southeastPlan, southDetailLabels } from '../../../data/south-detail';
+import { visitGuides, visitLabels } from '../../../data/visit-guides';
 import { southRouteCopy, southRouteHref, southRouteStops } from '../../../data/south-route';
 import type { TopicLang } from '../../../data/topics';
 import type { NearbyPlace } from '../../../data/nearby-types';
@@ -34,14 +35,21 @@ const rating = place.rating;
 const detail = southDetails[place.slug];
 const southCopy = detail?.copy[lang];
 const detailLabels = southDetailLabels[lang];
+const guide = visitGuides[place.slug][lang];
+const visit = visitLabels[lang];
+const mapLabel = `${detailLabels.map} · ${copy.name}`;
 const isCoastalBeach = place.slug === 'inagawan-beach' || place.slug === 'kamuning-beach';
 const facts = [
+  [visit.name, copy.name],
   [labels.address, place.address],
   [labels.operator, place.operator],
-  [labels.hours, copy.hours],
-  [labels.admission, copy.admission],
 ];
 const answers = [place.address, copy.transport, copy.hours, copy.admission, copy.visit];
+const faq = [
+  ...labels.faq.map((q, index) => ({ q, a: answers[index] })),
+  ...(southCopy ? [{ q: southCopy.question, a: southCopy.answer }] : []),
+  ...guide.faq,
+];
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'TouristAttraction', '@id': `${url}#place`,
@@ -66,32 +74,44 @@ const jsonLd = [
       <NearbyLink lang={lang} />
       <GuideLanguages lang={lang} />
     </div>
-    <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{copy.name}</h1>
-    <p class="text-lg text-charcoal/80 mb-4">{copy.lead}</p>
-    <p class="mb-4"><a class="text-ocean underline" href={map}>{detail ? `${detailLabels.map} · ${copy.name}` : labels.map}</a></p>
-    {southRouteStops.some((stop) => stop.slug === place.slug) && (
-      <p class="mb-4"><a class="text-ocean underline" href={southRouteHref(lang)}>{southRouteCopy[lang].title}</a></p>
-    )}
-    {rating && (
-      <p class="mb-4">
-        <a class="text-ocean underline" href={rating.source}>★ {rating.value} ({rating.count.toLocaleString(lang)} {labels.ratingCount})</a>
-        <span class="text-sm text-charcoal/70"> · {rating.platform ?? 'Google Maps'} · {labels.date} {rating.date}</span>
-      </p>
-    )}
-    {place.photo && (
-      <figure class="my-8">
-        <img src={place.photo} alt={copy.name} class="rounded-xl w-full aspect-video object-cover" fetchpriority="high" />
-        <figcaption class="text-sm mt-2"><a class="underline" href={place.photoSource ?? place.source}>{labels.photoSource}</a></figcaption>
-      </figure>
-    )}
-    {southCopy && (
-      <section id="about-management" class="mt-8 rounded-xl border border-charcoal/10 bg-white/70 p-5 sm:p-6">
-        <h2 class="text-2xl font-semibold mb-3">{detailLabels.about}</h2>
-        <p class="text-charcoal/80 leading-relaxed">{southCopy.about}</p>
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{copy.name}</h1>
+      <p class="text-lg text-charcoal/80 mb-4">{copy.lead}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4">
+        <a class="text-ocean underline" href={map}>{mapLabel}</a>
+        <a class="text-ocean underline" href="#opening-hours">{labels.hours}</a>
+        {rating && (
+          <a class="text-ocean underline" href="#visitor-reviews">
+            ★ {rating.value} ({rating.count.toLocaleString(lang)} {labels.ratingCount})
+          </a>
+        )}
+      </div>
+      <p class="text-sm text-charcoal/75">{copy.hours}</p>
+      {southRouteStops.some((stop) => stop.slug === place.slug) && (
+        <p class="mt-4"><a class="text-ocean underline" href={southRouteHref(lang)}>{southRouteCopy[lang].title}</a></p>
+      )}
+      {place.photo && (
+        <figure class="my-8">
+          <img src={place.photo} alt={copy.name} class="rounded-xl w-full aspect-video object-cover" fetchpriority="high" />
+          <figcaption class="text-sm mt-2"><a class="underline" href={place.photoSource ?? place.source}>{labels.photoSource}</a></figcaption>
+        </figure>
+      )}
+    </header>
+
+    <div class="mt-8 space-y-9">
+      <section aria-labelledby="visit-advice">
+        <h2 id="visit-advice" class="text-2xl font-semibold mb-3">{visit.advice}</h2>
+        <p class="text-charcoal/80 leading-relaxed">{guide.advice}</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{labels.highlights}</h2>
+        <p class="text-charcoal/80 leading-relaxed">{copy.highlights}</p>
+      </section>
+      <section id="about-management" class="rounded-xl border border-charcoal/10 bg-white/70 p-5 sm:p-6">
+        <h2 class="text-2xl font-semibold mb-3">{visit.about}</h2>
+        <p class="text-charcoal/80 leading-relaxed">{southCopy?.about ?? guide.about}</p>
         <a class="mt-3 inline-block text-ocean underline" href={isCoastalBeach ? southeastPlan : place.source}>{labels.source}</a>
       </section>
-    )}
-    <div class="space-y-9 mt-8">
       <section>
         <h2 class="text-2xl font-semibold mb-3">{labels.details}</h2>
         <dl class="bg-white/70 rounded-lg border border-charcoal/10 divide-y divide-charcoal/10">
@@ -101,64 +121,77 @@ const jsonLd = [
               <dd class="text-charcoal/80">{value}</dd>
             </div>
           ))}
+          {[
+            [labels.hours, '#opening-hours', copy.hours],
+            [labels.admission, '#admission', copy.admission],
+          ].map(([label, link, body]) => (
+            <div class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr]">
+              <dt class="font-medium"><a class="text-ocean underline" href={link}>{label}</a></dt>
+              <dd class="text-charcoal/80">{body}</dd>
+            </div>
+          ))}
         </dl>
-        <p class="mt-3"><a class="text-ocean underline" href={place.source}>{labels.source}</a></p>
       </section>
-      {detail && southCopy && (
-        <>
-          <section>
-            <h2 class="text-2xl font-semibold mb-3">{detailLabels.background}</h2>
-            <p class="text-charcoal/80 leading-relaxed">{southCopy.background}</p>
-            <figure class="mt-5">
-              <img src={detail.photo} alt={southCopy.caption} class="rounded-xl w-full aspect-video object-cover" loading="lazy" decoding="async" />
-              <figcaption class="text-sm mt-2">
-                {southCopy.caption} · <a class="underline" href={detail.source ?? place.source}>{labels.photoSource}</a>
-              </figcaption>
-            </figure>
-          </section>
-          <section>
-            <h2 class="text-2xl font-semibold mb-3">{detailLabels.walk}</h2>
-            <p class="text-charcoal/80 leading-relaxed">{southCopy.walk}</p>
-          </section>
-        </>
-      )}
-      {[[labels.transport, copy.transport], [labels.highlights, copy.highlights]].map(([heading, body]) => (
-        <section>
+      {[
+        ['opening-hours', labels.hours, copy.hours, place.hoursSource],
+        ['admission', labels.admission, copy.admission, place.admissionSource],
+        ['transport', labels.transport, copy.transport],
+      ].map(([id, heading, body, source]) => (
+        <section id={id} class="scroll-mt-28">
           <h2 class="text-2xl font-semibold mb-3">{heading}</h2>
           <p class="text-charcoal/80 leading-relaxed">{body}</p>
+          {id === 'transport' && southCopy && <p class="text-charcoal/80 leading-relaxed mt-3">{southCopy.walk}</p>}
+          {source && <a class="mt-2 inline-block text-ocean underline" href={source}>{labels.source}</a>}
         </section>
       ))}
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{visit.discovery}</h2>
+        <p class="text-charcoal/80 leading-relaxed">{southCopy?.background ?? guide.discovery}</p>
+        {detail && southCopy && (
+          <figure class="mt-5">
+            <img src={detail.photo} alt={southCopy.caption} class="rounded-xl w-full aspect-video object-cover" loading="lazy" decoding="async" />
+            <figcaption class="text-sm mt-2">
+              {southCopy.caption} · <a class="underline" href={detail.source ?? place.source}>{labels.photoSource}</a>
+            </figcaption>
+          </figure>
+        )}
+      </section>
       <section>
         <h2 class="text-2xl font-semibold mb-3">{labels.route}</h2>
         <ol class="list-decimal pl-6 space-y-2 text-charcoal/80">
           {copy.route.map((step) => <li>{step}</li>)}
         </ol>
       </section>
-      {[[labels.visit, copy.visit], [labels.photo, copy.photoTip]].map(([heading, body]) => (
+      {[[labels.visit, copy.visit], [labels.photo, copy.photoTip], [visit.stay, guide.stay]].map(([heading, body]) => (
         <section>
           <h2 class="text-2xl font-semibold mb-3">{heading}</h2>
           <p class="text-charcoal/80 leading-relaxed">{body}</p>
         </section>
       ))}
-      <section>
+      <section id="visitor-reviews" class="scroll-mt-28">
         <h2 class="text-2xl font-semibold mb-3">{labels.reviews}</h2>
+        {rating && (
+          <p class="mb-2">
+            <a class="text-ocean underline" href={rating.source}>★ {rating.value} ({rating.count.toLocaleString(lang)} {labels.ratingCount})</a>
+            <span class="text-sm text-charcoal/70"> · {rating.platform ?? 'Google Maps'} · {labels.date} {rating.date}</span>
+          </p>
+        )}
         <a class="text-ocean underline" href={map}>{labels.readReviews}</a>
+      </section>
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{visit.directions}</h2>
+        <address class="not-italic text-charcoal/80 mb-2">{place.address}</address>
+        <a class="text-ocean underline" href={map}>{mapLabel}</a>
       </section>
       <section>
         <h2 class="text-2xl font-semibold mb-3">{labels.questions}</h2>
         <div class="space-y-3">
-          {labels.faq.map((question, index) => (
+          {faq.map(({ q, a }) => (
             <details class="bg-white/70 rounded-lg p-4 border border-charcoal/10">
-              <summary class="font-medium cursor-pointer">{question}</summary>
-              <p class="text-charcoal/80 mt-2">{answers[index]}</p>
+              <summary class="font-medium cursor-pointer">{q}</summary>
+              <p class="text-charcoal/80 mt-2">{a}</p>
             </details>
           ))}
-          {southCopy && (
-            <details class="bg-white/70 rounded-lg p-4 border border-charcoal/10">
-              <summary class="font-medium cursor-pointer">{southCopy.question}</summary>
-              <p class="text-charcoal/80 mt-2">{southCopy.answer}</p>
-            </details>
-          )}
         </div>
       </section>
     </div>

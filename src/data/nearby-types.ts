@@ -18,6 +18,8 @@ export interface NearbyPlace {
   source: string;
   photo?: string;
   photoSource?: string;
+  hoursSource?: string;
+  admissionSource?: string;
   operator?: string;
   address: string;
   rating?: { value: number; count: number; date: string; source: string; platform?: string };
