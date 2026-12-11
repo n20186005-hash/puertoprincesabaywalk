@@ -2,6 +2,7 @@
 import { ui } from '../i18n/ui';
 import NearbyLink from './NearbyLink.astro';
 import type { TopicLang } from '../data/topics';
+import { southRouteCopy, southRouteHref, southRouteStops } from '../data/south-route';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -35,6 +36,7 @@ const nearbyAttractions = lang === 'fil' ? [
   { name: "Baker's Hill", distance: '~4 km', type: 'Food · Family Attraction', description: 'A hilltop bakery and garden park famous for hopia (Filipino pastry) and panoramic views. Fun stop for families and pasalubong shopping.', icon: 'leaf' },
 ];
 
+const locale = lang as TopicLang;
 const fromText = lang === 'fil' ? 'mula sa Baywalk' : lang === 'zh' ? '距海湾步道' : 'from Baywalk';
 const sectionEyebrow = lang === 'fil' ? 'Tuklasin ang Palibot' : lang === 'zh' ? '探索周边' : 'Explore More';
 const sectionTitle = n?.title || (lang === 'fil' ? 'Mga Kalapit na Atraksyon' : lang === 'zh' ? '附近景点' : 'Nearby Attractions');
@@ -73,5 +75,21 @@ const sectionDesc = lang === 'fil' ? 'Ang Baywalk ay napapaligiran ng pinakamahu
         </div>
       </div>
     ))}
+  </div>
+
+  <div class="mt-10">
+    <h3 class="font-display font-semibold text-xl text-navy">
+      <a class="text-ocean underline underline-offset-4" href={southRouteHref(locale)}>{southRouteCopy[locale].title}</a>
+    </h3>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {southRouteStops.map((stop) => (
+        <li>
+          <a href={`/${locale}/nearby/${stop.slug}/`} class="flex h-full items-center gap-2 rounded-xl border border-sand-warm/40 bg-white p-4 text-sm font-medium text-navy hover:text-ocean">
+            <Icon name="pin" size={16} class="shrink-0 text-ocean" />
+            {stop.copy[locale].name}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

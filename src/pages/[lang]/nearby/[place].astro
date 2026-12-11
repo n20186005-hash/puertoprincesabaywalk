@@ -8,6 +8,7 @@ import { siteConfig } from '../../../config';
 import { languagesList } from '../../../i18n/ui';
 import { nearbyPlaces, nearbyTitle, placeMap } from '../../../data/nearby';
 import { nearbyLabels } from '../../../data/nearby-labels';
+import { southDetails, southeastPlan, southDetailLabels } from '../../../data/south-detail';
 import { southRouteCopy, southRouteHref, southRouteStops } from '../../../data/south-route';
 import type { TopicLang } from '../../../data/topics';
 import type { NearbyPlace } from '../../../data/nearby-types';
@@ -30,6 +31,10 @@ const map = placeMap(place);
 const title = `${copy.name} | ${labels.home}`;
 const url = new URL(Astro.url.pathname, siteConfig.baseUrl).href;
 const rating = place.rating;
+const detail = southDetails[place.slug];
+const southCopy = detail?.copy[lang];
+const detailLabels = southDetailLabels[lang];
+const isCoastalBeach = place.slug === 'inagawan-beach' || place.slug === 'kamuning-beach';
 const facts = [
   [labels.address, place.address],
   [labels.operator, place.operator],
@@ -63,7 +68,7 @@ const jsonLd = [
     </div>
     <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{copy.name}</h1>
     <p class="text-lg text-charcoal/80 mb-4">{copy.lead}</p>
-    <p class="mb-4"><a class="text-ocean underline" href={map}>{labels.map}</a></p>
+    <p class="mb-4"><a class="text-ocean underline" href={map}>{detail ? `${detailLabels.map} · ${copy.name}` : labels.map}</a></p>
     {southRouteStops.some((stop) => stop.slug === place.slug) && (
       <p class="mb-4"><a class="text-ocean underline" href={southRouteHref(lang)}>{southRouteCopy[lang].title}</a></p>
     )}
@@ -79,6 +84,13 @@ const jsonLd = [
         <figcaption class="text-sm mt-2"><a class="underline" href={place.photoSource ?? place.source}>{labels.photoSource}</a></figcaption>
       </figure>
     )}
+    {southCopy && (
+      <section id="about-management" class="mt-8 rounded-xl border border-charcoal/10 bg-white/70 p-5 sm:p-6">
+        <h2 class="text-2xl font-semibold mb-3">{detailLabels.about}</h2>
+        <p class="text-charcoal/80 leading-relaxed">{southCopy.about}</p>
+        <a class="mt-3 inline-block text-ocean underline" href={isCoastalBeach ? southeastPlan : place.source}>{labels.source}</a>
+      </section>
+    )}
     <div class="space-y-9 mt-8">
       <section>
         <h2 class="text-2xl font-semibold mb-3">{labels.details}</h2>
@@ -92,6 +104,24 @@ const jsonLd = [
         </dl>
         <p class="mt-3"><a class="text-ocean underline" href={place.source}>{labels.source}</a></p>
       </section>
+      {detail && southCopy && (
+        <>
+          <section>
+            <h2 class="text-2xl font-semibold mb-3">{detailLabels.background}</h2>
+            <p class="text-charcoal/80 leading-relaxed">{southCopy.background}</p>
+            <figure class="mt-5">
+              <img src={detail.photo} alt={southCopy.caption} class="rounded-xl w-full aspect-video object-cover" loading="lazy" decoding="async" />
+              <figcaption class="text-sm mt-2">
+                {southCopy.caption} · <a class="underline" href={detail.source ?? place.source}>{labels.photoSource}</a>
+              </figcaption>
+            </figure>
+          </section>
+          <section>
+            <h2 class="text-2xl font-semibold mb-3">{detailLabels.walk}</h2>
+            <p class="text-charcoal/80 leading-relaxed">{southCopy.walk}</p>
+          </section>
+        </>
+      )}
       {[[labels.transport, copy.transport], [labels.highlights, copy.highlights]].map(([heading, body]) => (
         <section>
           <h2 class="text-2xl font-semibold mb-3">{heading}</h2>
@@ -123,6 +153,12 @@ const jsonLd = [
               <p class="text-charcoal/80 mt-2">{answers[index]}</p>
             </details>
           ))}
+          {southCopy && (
+            <details class="bg-white/70 rounded-lg p-4 border border-charcoal/10">
+              <summary class="font-medium cursor-pointer">{southCopy.question}</summary>
+              <p class="text-charcoal/80 mt-2">{southCopy.answer}</p>
+            </details>
+          )}
         </div>
       </section>
     </div>

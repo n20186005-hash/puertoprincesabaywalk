@@ -8,6 +8,7 @@ import { siteConfig } from '../../../config';
 import { languagesList } from '../../../i18n/ui';
 import { nearbyTitle, placeMap } from '../../../data/nearby';
 import { nearbyLabels } from '../../../data/nearby-labels';
+import { southDetailLabels } from '../../../data/south-detail';
 import { southRouteCopy, southRouteStops } from '../../../data/south-route';
 import type { TopicLang } from '../../../data/topics';
 
@@ -53,7 +54,7 @@ const jsonLd = [{
           <li>
             <h3 class="font-semibold">{page.times[index]} · <a class="text-ocean underline" href={href(stop.slug)}>{stop.copy[lang].name}</a></h3>
             <p class="mt-1 text-charcoal/80">{page.tips[index]}</p>
-            <a class="mt-1 inline-block text-sm text-ocean underline" href={placeMap(stop)}>{sectionLabels.map}</a>
+            <a class="mt-1 inline-block text-sm text-ocean underline" href={placeMap(stop)}>{southDetailLabels[lang].map} · {stop.copy[lang].name}</a>
           </li>
         ))}
       </ol>
