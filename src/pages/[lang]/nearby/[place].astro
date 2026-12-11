@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import GuideLanguages from '../../../components/GuideLanguages.astro';
+import NearbyLink from '../../../components/NearbyLink.astro';
+import { siteConfig } from '../../../config';
+import { languagesList } from '../../../i18n/ui';
+import { nearbyPlaces, nearbyTitle, placeMap } from '../../../data/nearby';
+import { nearbyLabels } from '../../../data/nearby-labels';
+import type { TopicLang } from '../../../data/topics';
+import type { NearbyPlace } from '../../../data/nearby-types';
+
+export function getStaticPaths() {
+  return languagesList.flatMap((lang) => nearbyPlaces.map((place) => ({
+    params: { lang, place: place.slug },
+    props: { place },
+  })));
+}
+
+interface Props {
+  place: NearbyPlace;
+}
+const { place }: Props = Astro.props;
+const lang = Astro.params.lang as TopicLang;
+const copy = place.copy[lang];
+const labels = nearbyLabels[lang];
+const map = placeMap(place);
+const title = `${copy.name} | ${labels.home}`;
+const url = new URL(Astro.url.pathname, siteConfig.baseUrl).href;
+const rating = place.rating;
+const facts = [
+  [labels.address, place.address],
+  [labels.operator, place.operator],
+  [labels.hours, copy.hours],
+  [labels.admission, copy.admission],
+];
+const answers = [place.address, copy.transport, copy.hours, copy.admission, copy.visit];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'TouristAttraction', '@id': `${url}#place`,
+    name: copy.name, description: copy.lead, url, hasMap: map,
+    address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: 'Palawan', addressCountry: 'PH' },
+    ...(place.photo ? { image: new URL(place.photo, siteConfig.baseUrl).href } : {}),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: labels.home, item: `${siteConfig.baseUrl}/${lang}/` },
+      { '@type': 'ListItem', position: 2, name: nearbyTitle[lang], item: `${siteConfig.baseUrl}/${lang}/nearby/` },
+      { '@type': 'ListItem', position: 3, name: copy.name, item: url },
+    ],
+  },
+];
+---
+<BaseLayout lang={lang} title={title} description={copy.lead} ogImage={place.photo ?? ''} jsonLd={jsonLd}>
+  <Header lang={lang} />
+  <main id="main-content" class="max-w-3xl mx-auto px-4 py-10 sm:py-14">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <NearbyLink lang={lang} />
+      <GuideLanguages lang={lang} />
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{copy.name}</h1>
+    <p class="text-lg text-charcoal/80 mb-4">{copy.lead}</p>
+    <p class="mb-4"><a class="text-ocean underline" href={map}>{labels.map}</a></p>
+    {rating && (
+      <p class="mb-4">
+        <a class="text-ocean underline" href={rating.source}>★ {rating.value} ({rating.count.toLocaleString(lang)} {labels.ratingCount})</a>
+        <span class="text-sm text-charcoal/70"> · {rating.platform ?? 'Google Maps'} · {labels.date} {rating.date}</span>
+      </p>
+    )}
+    {place.photo && (
+      <figure class="my-8">
+        <img src={place.photo} alt={copy.name} class="rounded-xl w-full aspect-video object-cover" fetchpriority="high" />
+        <figcaption class="text-sm mt-2"><a class="underline" href={place.photoSource ?? place.source}>{labels.photoSource}</a></figcaption>
+      </figure>
+    )}
+    <div class="space-y-9 mt-8">
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{labels.details}</h2>
+        <dl class="bg-white/70 rounded-lg border border-charcoal/10 divide-y divide-charcoal/10">
+          {facts.filter(([, value]) => value).map(([label, value]) => (
+            <div class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr]">
+              <dt class="font-medium">{label}</dt>
+              <dd class="text-charcoal/80">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3"><a class="text-ocean underline" href={place.source}>{labels.source}</a></p>
+      </section>
+      {[[labels.transport, copy.transport], [labels.highlights, copy.highlights]].map(([heading, body]) => (
+        <section>
+          <h2 class="text-2xl font-semibold mb-3">{heading}</h2>
+          <p class="text-charcoal/80 leading-relaxed">{body}</p>
+        </section>
+      ))}
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{labels.route}</h2>
+        <ol class="list-decimal pl-6 space-y-2 text-charcoal/80">
+          {copy.route.map((step) => <li>{step}</li>)}
+        </ol>
+      </section>
+      {[[labels.visit, copy.visit], [labels.photo, copy.photoTip]].map(([heading, body]) => (
+        <section>
+          <h2 class="text-2xl font-semibold mb-3">{heading}</h2>
+          <p class="text-charcoal/80 leading-relaxed">{body}</p>
+        </section>
+      ))}
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{labels.reviews}</h2>
+        <a class="text-ocean underline" href={map}>{labels.readReviews}</a>
+      </section>
+      <section>
+        <h2 class="text-2xl font-semibold mb-3">{labels.questions}</h2>
+        <div class="space-y-3">
+          {labels.faq.map((question, index) => (
+            <details class="bg-white/70 rounded-lg p-4 border border-charcoal/10">
+              <summary class="font-medium cursor-pointer">{question}</summary>
+              <p class="text-charcoal/80 mt-2">{answers[index]}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

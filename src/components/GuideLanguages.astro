@@ -1,0 +1,22 @@
+---
+import { nearbyLabels } from '../data/nearby-labels';
+import type { TopicLang } from '../data/topics';
+
+interface Props {
+  lang: TopicLang;
+}
+const { lang } = Astro.props;
+const suffix = Astro.url.pathname.slice(lang.length + 1);
+const options = [
+  { locale: 'fil', label: 'Filipino', tag: 'fil' },
+  { locale: 'en', label: 'English', tag: 'en' },
+  { locale: 'zh', label: '简体中文', tag: 'zh-CN' },
+];
+---
+<nav aria-label={nearbyLabels[lang].languages} class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+  {options.map(({ locale, label, tag }) => (
+    <a href={`/${locale}${suffix}`} lang={tag} hreflang={tag}
+      aria-current={locale === lang ? 'page' : undefined}
+      class={locale === lang ? 'font-semibold' : 'text-ocean underline'}>{label}</a>
+  ))}
+</nav>

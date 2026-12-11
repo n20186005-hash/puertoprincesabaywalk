@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { nearbyLabels } from '../../data/nearby-labels';
 import TopicPage from '../../components/TopicPage.astro';
 import { siteConfig, attraction } from '../../config';
 import { languagesList } from '../../i18n/ui';
@@ -39,7 +42,7 @@ if (data) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 1, name: nearbyLabels[rawLang].home, item: homeUrl },
       { '@type': 'ListItem', position: 2, name: data.h1, item: pageUrl },
     ],
   });
@@ -57,5 +60,7 @@ if (data) {
 }
 ---
 <BaseLayout lang={rawLang} title={seoTitle} description={seoDesc} jsonLd={jsonLd}>
+  <Header lang={rawLang} />
   <TopicPage lang={rawLang} topic={rawTopic} data={data} />
+  <Footer lang={rawLang} />
 </BaseLayout>

@@ -116,8 +116,8 @@ const ga4Id = siteConfig.ga4Id;
   })} />}
 
   {/* Extra structured data for subpages (WebPage / BreadcrumbList / FAQPage). */}
-  {jsonLd.map((ld, i) => (
-    <script type="application/ld+json" set:html={JSON.stringify(ld)} key={i} />
+  {jsonLd.map((ld) => (
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   ))}
 
   <style is:global>

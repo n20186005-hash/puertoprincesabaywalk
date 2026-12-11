@@ -1,4 +1,8 @@
 ---
+import GuideLanguages from './GuideLanguages.astro';
+import NearbyLink from './NearbyLink.astro';
+import { attraction, mapsUrl } from '../config';
+import { nearbyLabels } from '../data/nearby-labels';
 import { topics, type TopicContent, type TopicSlug, type TopicLang } from '../data/topics';
 
 interface Props {
@@ -6,7 +10,14 @@ interface Props {
   topic: TopicSlug;
   data: TopicContent;
 }
-const { lang, topic, data } = Astro.props;
+const { lang, data } = Astro.props;
+const labels = nearbyLabels[lang];
+const baywalkSource = 'https://www.tourism.gov.ph/sports/venues/puerto-princesa-baywalk-promenade';
+const visitInfo = {
+  en: { operator: 'Puerto Princesa City Government', hours: 'Daily, 2:00 PM–midnight', admission: 'Free', transport: 'In the city center, walk to Sandoval Street or ask a tricycle driver for the Baywalk entrance. From the airport, use the Baywalk map pin as your drop-off point.' },
+  fil: { operator: 'Pamahalaang Lungsod ng Puerto Princesa', hours: 'Araw-araw, 2:00 n.h.–hatinggabi', admission: 'Libre', transport: 'Mula sa sentro ng lungsod, maglakad papuntang Sandoval Street o magpahatid sa traysikel sa pasukan ng Baywalk. Mula sa paliparan, ipakita ang marka ng Baywalk sa mapa bilang babaan.' },
+  zh: { operator: '普林塞萨港市政府', hours: '每天 14:00 至午夜', admission: '免费', transport: '从市中心步行到 Sandoval 街，或搭三轮车到海湾步道入口。从机场出发时，可向司机出示地图上的海湾步道定位。' },
+}[lang];
 
 const homeLabel = lang === 'fil' ? 'Tahanan' : lang === 'zh' ? '首页' : 'Home';
 const faqLabel = lang === 'fil' ? 'Mga Karaniwang Tanong' : lang === 'zh' ? '常见问题' : 'Frequently Asked Questions';
@@ -26,9 +37,30 @@ const relatedItems = (data.related || [])
       <span>{data.h1}</span>
     </nav>
 
+    <div class="mb-6"><GuideLanguages lang={lang} /></div>
     <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{data.h1}</h1>
     <p class="text-lg text-charcoal/80 mb-2">{data.lead}</p>
     <p class="text-xs text-charcoal/50 mb-10">{updatedLabel}: {data.updated}</p>
+
+    <section class="mb-10" aria-labelledby="visitor-details">
+      <h2 id="visitor-details" class="text-xl sm:text-2xl font-semibold mb-3">{labels.details}</h2>
+      <dl class="bg-white/70 rounded-lg border border-charcoal/10 divide-y divide-charcoal/10">
+        {[[labels.address, attraction.address], [labels.operator, visitInfo.operator], [labels.hours, visitInfo.hours], [labels.admission, visitInfo.admission]].map(([label, value]) => (
+          <div class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr]">
+            <dt class="font-medium">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-3"><a class="underline text-ocean" href={baywalkSource}>{labels.source}</a></p>
+      <h3 class="mt-5 font-semibold">{labels.transport}</h3>
+      <p>{visitInfo.transport}</p>
+      <p class="mt-2"><a class="underline text-ocean" href={mapsUrl}>{labels.map}</a></p>
+      <h3 class="mt-5 font-semibold">{labels.reviews}</h3>
+      <p>★ {attraction.rating} ({Number(attraction.reviewCount).toLocaleString(lang)} {labels.ratingCount}) · Google Maps · {labels.date} {attraction.reviewsCheckedOn}</p>
+      <p><a class="underline text-ocean" href={mapsUrl}>{labels.readReviews}</a></p>
+      <p class="mt-5"><NearbyLink lang={lang} /></p>
+    </section>
 
     <div class="space-y-10">
       {data.sections?.map((section) => (

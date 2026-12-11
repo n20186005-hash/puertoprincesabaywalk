@@ -1,0 +1,12 @@
+---
+import { nearbyTitle } from '../data/nearby';
+import type { TopicLang } from '../data/topics';
+
+interface Props {
+  lang: TopicLang;
+}
+const { lang } = Astro.props;
+---
+<a href={`/${lang}/nearby/`} class="inline-block text-ocean font-semibold underline underline-offset-4 hover:text-charcoal">
+  {nearbyTitle[lang]}
+</a>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import GuideLanguages from '../../../components/GuideLanguages.astro';
+import { languagesList } from '../../../i18n/ui';
+import { nearbyGroups, nearbyTitle } from '../../../data/nearby';
+import type { TopicLang } from '../../../data/topics';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as TopicLang;
+const title = nearbyTitle[lang];
+const description = {
+  en: 'Plan a walk between the city’s heritage sites, an island trip in Honda Bay, or a day out in Sabang. Each guide has its own map and arrival tips.',
+  fil: 'Maglakad sa mga pamanang lugar ng lungsod, maglibot sa mga isla ng Honda Bay, o maglaan ng isang araw sa Sabang. May sariling mapa at gabay sa pagpunta ang bawat lugar.',
+  zh: '步行探访市区历史地标，乘船游览本田湾诸岛，或留出一天前往萨邦。每个景点都有专属地图和到达指引。',
+}[lang];
+---
+<BaseLayout lang={lang} title={title} description={description} ogImage="">
+  <Header lang={lang} />
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+    <div class="mb-6"><GuideLanguages lang={lang} /></div>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">{title}</h1>
+    <p class="text-lg text-charcoal/80 mb-10">{description}</p>
+    {nearbyGroups.map(({ names, places }) => (
+      <section class="mb-10">
+        <h2 class="text-2xl font-semibold mb-4">{names[lang]}</h2>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {places.map(({ slug, copy }) => (
+            <li>
+              <a href={`/${lang}/nearby/${slug}/`} class="block h-full bg-white/70 rounded-xl p-5 border border-charcoal/10 hover:border-ocean transition-colors">
+                <h3 class="font-semibold text-lg mb-2">{copy[lang].name}</h3>
+                <p class="text-sm text-charcoal/80">{copy[lang].lead}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

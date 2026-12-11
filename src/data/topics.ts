@@ -1626,7 +1626,7 @@ export const topics: Record<TopicSlug, Record<TopicLang, TopicContent>> = {
     },
   },
 
-  family-guide: {
+  'family-guide': {
     en: {
       title: 'Baywalk with Kids — Family Guide to Puerto Princesa Baywalk Park',
       description:

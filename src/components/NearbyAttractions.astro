@@ -1,5 +1,7 @@
 ---
 import { ui } from '../i18n/ui';
+import NearbyLink from './NearbyLink.astro';
+import type { TopicLang } from '../data/topics';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -47,6 +49,7 @@ const sectionDesc = lang === 'fil' ? 'Ang Baywalk ay napapaligiran ng pinakamahu
     </h2>
     <div class="w-20 h-1 bg-sunset rounded-full mx-auto mb-4"></div>
     <p class="text-navy/60 max-w-2xl mx-auto">{sectionDesc}</p>
+    <p class="mt-4"><NearbyLink lang={lang as TopicLang} /></p>
   </div>
 
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
