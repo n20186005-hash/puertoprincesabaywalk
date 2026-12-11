@@ -1,6 +1,7 @@
 ---
 import GuideLanguages from './GuideLanguages.astro';
 import NearbyLink from './NearbyLink.astro';
+import { southRouteCopy, southRouteHref } from '../data/south-route';
 import { attraction, mapsUrl } from '../config';
 import { nearbyLabels } from '../data/nearby-labels';
 import { topics, type TopicContent, type TopicSlug, type TopicLang } from '../data/topics';
@@ -10,7 +11,7 @@ interface Props {
   topic: TopicSlug;
   data: TopicContent;
 }
-const { lang, data } = Astro.props;
+const { lang, topic, data } = Astro.props;
 const labels = nearbyLabels[lang];
 const baywalkSource = 'https://www.tourism.gov.ph/sports/venues/puerto-princesa-baywalk-promenade';
 const visitInfo = {
@@ -60,6 +61,9 @@ const relatedItems = (data.related || [])
       <p>★ {attraction.rating} ({Number(attraction.reviewCount).toLocaleString(lang)} {labels.ratingCount}) · Google Maps · {labels.date} {attraction.reviewsCheckedOn}</p>
       <p><a class="underline text-ocean" href={mapsUrl}>{labels.readReviews}</a></p>
       <p class="mt-5"><NearbyLink lang={lang} /></p>
+      {(topic === 'nearby-attractions' || topic === 'itinerary') && (
+        <p class="mt-2"><a class="text-ocean underline" href={southRouteHref(lang)}>{southRouteCopy[lang].title}</a></p>
+      )}
     </section>
 
     <div class="space-y-10">

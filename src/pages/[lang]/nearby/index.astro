@@ -5,6 +5,7 @@ import Footer from '../../../components/Footer.astro';
 import GuideLanguages from '../../../components/GuideLanguages.astro';
 import { languagesList } from '../../../i18n/ui';
 import { nearbyGroups, nearbyTitle } from '../../../data/nearby';
+import { southRouteCopy, southRouteHref } from '../../../data/south-route';
 import type { TopicLang } from '../../../data/topics';
 
 export function getStaticPaths() {
@@ -23,7 +24,8 @@ const description = {
   <main id="main-content" class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
     <div class="mb-6"><GuideLanguages lang={lang} /></div>
     <h1 class="text-3xl sm:text-4xl font-bold mb-4">{title}</h1>
-    <p class="text-lg text-charcoal/80 mb-10">{description}</p>
+    <p class="text-lg text-charcoal/80 mb-4">{description}</p>
+    <p class="mb-10"><a class="font-semibold text-ocean underline" href={southRouteHref(lang)}>{southRouteCopy[lang].title}</a></p>
     {nearbyGroups.map(({ names, places }) => (
       <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-4">{names[lang]}</h2>
