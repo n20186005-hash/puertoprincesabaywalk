@@ -30,7 +30,12 @@ const sections = legal?.sections ?? [];
                   <div class="rounded-xl border border-charcoal/10 bg-white/60 p-4">
                     <div class="flex items-center justify-between gap-3">
                       <h3 class="text-sm font-semibold text-charcoal">{c.name}</h3>
-                      <span class={`rounded-full px-3 py-1 text-xs font-medium ${c.active ? 'bg-green-deep/10 text-green-deep' : 'bg-charcoal/10 text-charcoal/60'}`}>
+                      <span
+                        data-analytics-status={c.analytics ? '' : undefined}
+                        data-enabled-label={c.analytics ? c.onLabel : undefined}
+                        data-disabled-label={c.analytics ? c.offLabel : undefined}
+                        role={c.analytics ? 'status' : undefined}
+                        class={`rounded-full px-3 py-1 text-xs font-medium ${c.active ? 'bg-green-deep/10 text-green-deep' : 'bg-charcoal/10 text-charcoal/60'}`}>
                         {c.active ? c.onLabel : c.offLabel}
                       </span>
                     </div>
@@ -41,12 +46,15 @@ const sections = legal?.sections ?? [];
             )}
             {s.note && <p class="mt-3 text-xs leading-relaxed text-charcoal/55">{s.note}</p>}
             {s.actions && (
-              <div class="mt-4 flex flex-wrap gap-3">
-                {s.actions.map((a: any) => (
-                  <button class={`rounded-lg px-4 py-2 text-sm font-medium ${a.primary ? 'bg-green-deep text-cream hover:bg-green-deep/90' : 'border border-charcoal/20 text-charcoal hover:bg-charcoal/5'}`}>
-                    {a.label}
-                  </button>
-                ))}
+              <div data-analytics-settings hidden>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  {s.actions.map((a: any) => (
+                    <button type="button" data-analytics-choice={a.consent} class={`rounded-lg px-4 py-2 text-sm font-medium ${a.primary ? 'bg-green-deep text-cream hover:bg-green-deep/90' : 'border border-charcoal/20 text-charcoal hover:bg-charcoal/5'} disabled:opacity-60`}>
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+                <p data-analytics-error role="alert" hidden class="mt-2 text-sm text-charcoal/75">{s.storageError}</p>
               </div>
             )}
           </div>

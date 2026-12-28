@@ -272,7 +272,7 @@
   "food": {
     "title": "Dining & Refreshments",
     "subtitle": "What to eat at the Baywalk — by type, not by brand",
-    "neutralNote": "As an independent, non-commercial guide we list food categories rather than specific vendors. Options and prices vary by stall and season.",
+    "neutralNote": "As an independent guide we list food categories rather than specific vendors. Options and prices vary by stall and season.",
     "categories": [
       ["Seafood Grills", "PHP 150–400", "Fresh catch — fish, squid, shrimp, crab — cooked to order over open charcoal grills that line the promenade."],
       ["Casual & Native Dining", "PHP 250–800", "Sit-down restaurants near the waterfront serving Filipino and seafood menus; some are built on stilts over the water."],
@@ -407,15 +407,16 @@
     { "icon": "water", "title": "Protect the Water", "body": "Don't feed wildlife or toss food into the sea. Keep soaps and plastics away from the shoreline." },
     { "icon": "shield", "title": "Respect the Community", "body": "The Baywalk is a public, family space. Keep noise reasonable late at night and follow local guidance." },
     { "icon": "compass", "title": "Learn the Place", "body": "Read the history and tide notes to understand why this coast matters — informed visitors protect what they value." },
-    { "icon": "users", "title": "Support Locals Fairly", "body": "Buy from local stalls and treat vendors with respect. As a non-commercial guide, we don't endorse specific businesses." },
+    { "icon": "users", "title": "Support Locals Fairly", "body": "Buy from local stalls and treat vendors with respect. As an independent guide, we don't endorse specific businesses." },
     { "icon": "info", "title": "Stay Informed", "body": "Check weather, tide, and official advisories before visiting. Conditions on the Sulu Sea change daily." }
     ],
     "pledge": "This site is an independent, non-profit visitor guide. We earn nothing from recommendations and list services by type, not by brand, to keep information fair and useful for everyone."
     },
     "weather": {
-    "eyebrow": "Live Conditions",
+    "eyebrow": "Local Weather",
     "title": "Baywalk Weather & Forecast",
-    "subtitle": "Real-time conditions and the next 7 days at the Sulu Sea waterfront",
+    "subtitle": "Check the latest official forecast for Puerto Princesa City before visiting the Baywalk.",
+    "forecastLink": "View the PAGASA forecast",
     "loading": "Loading current conditions…",
     "error": "Weather is temporarily unavailable. Please check a local forecast app.",
     "updated": "Updated",
@@ -482,8 +483,8 @@
       "lastUpdated": "Last updated: March 2025",
       "sections": [
         { "h": "1. Information Collection", "p": "This website is an independent travel guide and does not collect personal data from visitors. We do not have registration forms, newsletter subscriptions, or user accounts. Any information you voluntarily provide through email or contact forms will only be used to respond to your inquiry." },
-        { "h": "2. Analytics", "p": "We may use third-party analytics tools (such as Google Analytics) that collect anonymized visit data — including page views, session duration, and general geographic location — for audience measurement and content improvement. These tools may set cookies in your browser." },
-        { "h": "3. Cookies", "p": "This website uses minimal cookies essential for site operation and analytics. We do not use advertising or tracking cookies. You can control cookie preferences through your browser settings." },
+        { "h": "2. Analytics", "p": "Google Analytics 4 uses cookies to measure visits, including page views, only if you allow analytics in Cookie Settings. You can withdraw your consent there at any time." },
+        { "h": "3. Cookies", "p": "You can use Cookie Settings to allow analytics or keep only essential cookies. Advertising cookies are off." },
         { "h": "4. Data Sharing", "p": "We do not sell, trade, or otherwise transfer your personal information to third parties. Anonymized analytics data is processed by our analytics provider in accordance with their own privacy policy." },
         { "h": "5. Third-Party Links", "p": "This website may contain links to external sites (e.g., Google Maps, official tourism websites). We are not responsible for the privacy practices of these third-party websites." },
         { "h": "6. Contact Us", "p": "If you have any questions about this privacy policy, please contact us. Your email address will only be used to respond to your inquiry and will never be added to any mailing list." }
@@ -504,17 +505,17 @@
       "title": "Cookie Settings",
       "lastUpdated": "Last updated: March 2025",
       "sections": [
-        { "h": "About Cookies", "p": "This website uses minimal cookies that are essential for proper functioning and to understand how visitors use the site. We do not use advertising or tracking cookies." },
+        { "h": "About Cookies", "p": "Analytics is off by default. Allow Google Analytics to help us measure how people use the site. Advertising cookies are off." },
         { "cookies": [
           { "name": "Essential Cookies", "desc": "Required for basic website functionality, including page navigation and access to secure areas.", "active": true, "onLabel": "Always On", "offLabel": "Off" },
-          { "name": "Analytics Cookies", "desc": "Help us understand how visitors interact with the website by collecting and reporting information anonymously.", "active": true, "onLabel": "On", "offLabel": "Off" },
+          { "name": "Analytics Cookies", "desc": "Help us measure visits and page views. Google Analytics loads only after you allow it.", "active": false, "analytics": true, "onLabel": "On", "offLabel": "Off" },
           { "name": "Marketing Cookies", "desc": "Used to track visitors across websites for the purpose of displaying relevant advertisements. We do not use these cookies.", "active": false, "onLabel": "On", "offLabel": "Off" }
         ]},
-        { "h": "Managing Cookies", "p": "You can manage cookie preferences through your browser settings. Most browsers allow you to refuse or delete cookies. Disabling essential cookies may affect website functionality." },
+        { "h": "Managing Cookies", "p": "Choose Allow Analytics or Essential Only below. You can return here at any time and choose Essential Only to withdraw consent." },
         { "actions": [
-          { "label": "Accept All", "primary": true },
-          { "label": "Essential Only", "primary": false }
-        ]}
+          { "label": "Allow Analytics", "primary": true, "consent": "granted" },
+          { "label": "Essential Only", "primary": false, "consent": "denied" }
+        ], "storageError": "Analytics is off on this page. Your browser did not save your choice." }
       ]
     }
   }

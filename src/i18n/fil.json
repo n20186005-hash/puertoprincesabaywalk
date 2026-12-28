@@ -267,7 +267,7 @@
   "food": {
     "title": "Pagkain at Refreshments",
     "subtitle": "Ano ang kakainin sa Baywalk — ayon sa uri, hindi ayon sa brand",
-    "neutralNote": "Bilang isang independiyenteng, non-commercial na gabay, nakalista namin ang pagkain ayon sa uri, hindi ayon sa tindahan. Ang mga opsyon at presyo ay nag-iiba ayon sa stall at panahon.",
+    "neutralNote": "Bilang isang independiyenteng gabay, nakalista namin ang pagkain ayon sa uri, hindi ayon sa tindahan. Ang mga opsyon at presyo ay nag-iiba ayon sa stall at panahon.",
     "categories": [
       ["Seafood Grills", "PHP 150–400", "Sariwang huli — isda, pusit, hipon, alimango — inihaw sa order sa ibabaw ng mga charcoal grill na naka-line sa promenade."],
       ["Casual at Native Dining", "PHP 250–800", "Mga sit-down restaurant malapit sa waterfront na naghahain ng Filipino at seafood menu; ang iba ay nakatayo sa mga poste sa ibabaw ng tubig."],
@@ -402,15 +402,16 @@
       { "icon": "water", "title": "Protektahan ang Tubig", "body": "Huwag pakainin ang wildlife o itapon ang pagkain sa dagat. Panatilihing layo ang sabon at plastik sa baybayin." },
       { "icon": "shield", "title": "Respetuhin ang Komunidad", "body": "Ang Baywalk ay isang pampubliko, pampamilyang espasyo. Panatilihing maayos ang ingay sa gabi at sundin ang lokal na gabay." },
       { "icon": "compass", "title": "Matuto sa Lugar", "body": "Basahin ang kasaysayan at tide note para maintindihan kung bakit mahalaga ang bay na ito — ang mga informed na bisita ay protektahan ang kanilang pinahahalagahan." },
-      { "icon": "users", "title": "Suportahan ang mga Lokal nang Patas", "body": "Bumili sa mga lokal na stall at igalang ang mga vendor. Bilang isang non-commercial na gabay, hindi kami nire-recommend ang mga tiyak na negosyo." },
+      { "icon": "users", "title": "Suportahan ang mga Lokal nang Patas", "body": "Bumili sa mga lokal na stall at igalang ang mga vendor. Bilang isang independiyenteng gabay, hindi kami nire-recommend ang mga tiyak na negosyo." },
       { "icon": "info", "title": "Manatiling Informed", "body": "Tingnan ang panahon, tide, at opisyal na advisory bago bumisita. Ang kondisyon sa Sulu Sea ay nagbabago araw-araw." }
     ],
     "pledge": "Ang site na ito ay isang independiyenteng, non-profit na visitor guide. Hindi kami kumikita mula sa mga rekomendasyon at inililista ang mga serbisyo ayon sa uri, hindi ayon sa brand, upang panatilihing patas at kapaki-pakinabang ang impormasyon para sa lahat."
   },
   "weather": {
-    "eyebrow": "Mga Kondisyon ng Live",
+    "eyebrow": "Lokal na Panahon",
     "title": "Panahon at Forecast ng Baywalk",
-    "subtitle": "Mga real-time na kondisyon at susunod na 7 araw sa waterfront ng Sulu Sea",
+    "subtitle": "Tingnan ang pinakabagong opisyal na forecast para sa Puerto Princesa City bago bumisita sa Baywalk.",
+    "forecastLink": "Tingnan ang forecast ng PAGASA",
     "loading": "Naglo-load ng mga kasalukuyang kondisyon…",
     "error": "Ang panahon ay pansamantalang hindi available. Mangyaring tingnan ang isang local forecast app.",
     "updated": "Na-update",
@@ -477,8 +478,8 @@
       "lastUpdated": "Huling na-update: Marso 2025",
       "sections": [
         { "h": "1. Pangongolekta ng Impormasyon", "p": "Ang website na ito ay isang independiyenteng travel guide at hindi nangongolekta ng personal na data mula sa mga bisita. Wala kaming mga registration form, newsletter subscription, o user account. Ang anumang impormasyon na kusang-loob mong ibigay sa pamamagitan ng email o contact form ay gagamitin lamang upang tumugon sa iyong katanungan." },
-        { "h": "2. Analytics", "p": "Maaari kaming gumamit ng mga tool sa analytics ng third-party (tulad ng Google Analytics) na nangongolekta ng anonymized na data ng pagbisita — kabilang ang mga page view, tagal ng session, at pangkalahatang lokasyong heograpiko — para sa pagsukat ng audience at pagpapahusay ng content. Ang mga tool na ito ay maaaring magtakda ng cookies sa iyong browser." },
-        { "h": "3. Cookies", "p": "Ang website na ito ay gumagamit ng kaunting cookies na mahalaga para sa pagpapatakbo ng site at analytics. Hindi kami gumagamit ng advertising o tracking cookies. Maaari mong kontrolin ang mga kagustuhan sa cookie sa pamamagitan ng mga setting ng iyong browser." },
+        { "h": "2. Analytics", "p": "Gumagamit ang Google Analytics 4 ng cookies upang sukatin ang mga pagbisita at pagtingin sa mga pahina kung papayagan mo ito sa Mga Setting ng Cookie. Maaari mong bawiin ang pahintulot doon anumang oras." },
+        { "h": "3. Cookies", "p": "Sa Mga Setting ng Cookie, maaari mong payagan ang analytics o piliin ang mahahalagang cookie lamang. Naka-off ang mga cookie para sa advertising." },
         { "h": "4. Pagbabahagi ng Data", "p": "Hindi namin ibinebenta, kinakalakal, o kung hindi man ay inililipat ang iyong personal na impormasyon sa mga third party. Ang anonymized na analytics data ay pinoproseso ng aming analytics provider alinsunod sa kanilang sariling patakaran sa pagkapribado." },
         { "h": "5. Mga Link ng Third-Party", "p": "Ang website na ito ay maaaring maglaman ng mga link patungo sa mga panlabas na site (hal., Google Maps, mga opisyal na website ng turismo). Hindi kami responsable para sa mga kasanayan sa pagkapribado ng mga third-party na website na ito." },
         { "h": "6. Pakikipag-ugnayan sa Amin", "p": "Kung mayroon kang mga tanong tungkol sa patakaran sa pagkapribado na ito, mangyaring makipag-ugnayan sa amin. Ang iyong email address ay gagamitin lamang upang tumugon sa iyong katanungan at hindi kailanman idadagdag sa anumang mailing list." }
@@ -499,17 +500,17 @@
       "title": "Mga Setting ng Cookie",
       "lastUpdated": "Huling na-update: Marso 2025",
       "sections": [
-        { "h": "Tungkol sa Cookies", "p": "Ang website na ito ay gumagamit ng kaunting cookies na mahalaga para sa wastong pagpapatakbo at upang maunawaan kung paano ginagamit ng mga bisita ang site. Hindi kami gumagamit ng advertising o tracking cookies." },
+        { "h": "Tungkol sa Cookies", "p": "Naka-off ang analytics bilang default. Maaari mong payagan ang Google Analytics upang masukat namin kung paano ginagamit ang site. Naka-off ang mga cookie para sa advertising." },
         { "cookies": [
           { "name": "Mahahalagang Cookies", "desc": "Kinakailangan para sa pangunahing pagpapatakbo ng website, kabilang ang pag-navigate sa page at pag-access sa mga secure na lugar.", "active": true, "onLabel": "Laging Naka-on", "offLabel": "Naka-off" },
-          { "name": "Analytics Cookies", "desc": "Tinutulungan kaming maunawaan kung paano nakikipag-ugnayan ang mga bisita sa website sa pamamagitan ng pagkolekta at pag-uulat ng impormasyon nang hindi nagpapakilala.", "active": true, "onLabel": "Naka-on", "offLabel": "Naka-off" },
+          { "name": "Analytics Cookies", "desc": "Tinutulungan kaming sukatin ang mga pagbisita at pagtingin sa mga pahina. Maglo-load lamang ang Google Analytics kapag pinayagan mo ito.", "active": false, "analytics": true, "onLabel": "Naka-on", "offLabel": "Naka-off" },
           { "name": "Marketing Cookies", "desc": "Ginagamit upang subaybayan ang mga bisita sa mga website para sa layunin ng pagpapakita ng mga kaugnay na advertisement. Hindi namin ginagamit ang mga cookies na ito.", "active": false, "onLabel": "Naka-on", "offLabel": "Naka-off" }
         ]},
-        { "h": "Pamamahala ng Cookies", "p": "Maaari mong pamahalaan ang mga kagustuhan sa cookie sa pamamagitan ng mga setting ng iyong browser. Karamihan sa mga browser ay nagpapahintulot sa iyo na tanggihan o tanggalin ang cookies. Ang hindi pagpapagana ng mahahalagang cookies ay maaaring makaapekto sa pagpapatakbo ng website." },
+        { "h": "Pamamahala ng Cookies", "p": "Piliin sa ibaba ang Payagan ang Analytics o Mahahalagang Cookie Lamang. Maaari kang bumalik dito at piliin ang Mahahalagang Cookie Lamang upang bawiin ang pahintulot." },
         { "actions": [
-          { "label": "Tanggapin Lahat", "primary": true },
-          { "label": "Mga Mahahalaga Lamang", "primary": false }
-        ]}
+          { "label": "Payagan ang Analytics", "primary": true, "consent": "granted" },
+          { "label": "Mahahalagang Cookie Lamang", "primary": false, "consent": "denied" }
+        ], "storageError": "Naka-off ang analytics sa pahinang ito. Hindi na-save ng browser ang iyong pinili." }
       ]
     }
   }
