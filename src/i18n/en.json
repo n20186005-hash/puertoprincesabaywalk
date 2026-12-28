@@ -400,7 +400,7 @@
     "responsibility": {
     "eyebrow": "Conservation & Responsibility",
     "title": "Visit Gently, Learn More",
-    "subtitle": "A non-profit guide's pledge to the bay and its community",
+    "subtitle": "An independent guide's pledge to the bay and its community",
     "intro": "The Baywalk thrives because the Sulu Sea and the city stay healthy. Small choices protect both.",
     "items": [
     { "icon": "leaf", "title": "Leave No Trace", "body": "Use the bins provided; if they are full, take your trash with you. Litter in the water harms marine life." },
@@ -410,7 +410,7 @@
     { "icon": "users", "title": "Support Locals Fairly", "body": "Buy from local stalls and treat vendors with respect. As an independent guide, we don't endorse specific businesses." },
     { "icon": "info", "title": "Stay Informed", "body": "Check weather, tide, and official advisories before visiting. Conditions on the Sulu Sea change daily." }
     ],
-    "pledge": "This site is an independent, non-profit visitor guide. We earn nothing from recommendations and list services by type, not by brand, to keep information fair and useful for everyone."
+    "pledge": "This site is an independent visitor guide. We list services by category so visitors can compare their options."
     },
     "weather": {
     "eyebrow": "Local Weather",

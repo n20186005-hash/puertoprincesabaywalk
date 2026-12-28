@@ -395,7 +395,7 @@
   "responsibility": {
     "eyebrow": "Conservation at Responsibilidad",
     "title": "Bisitahin nang Marahan, Matuto Nang Higit Pa",
-    "subtitle": "Ang pangako ng isang non-profit na gabay sa bay at komunidad nito",
+    "subtitle": "Ang pangako ng isang independiyenteng gabay sa bay at komunidad nito",
     "intro": "Ang Baywalk ay umuunlad dahil malusog ang Sulu Sea at ang lungsod. Ang maliliit na pagpili ay pinoprotektahan ang pareho.",
     "items": [
       { "icon": "leaf", "title": "Leave No Trace", "body": "Gamitin ang mga basurahan; kung puno na, dalhin ang iyong basura. Ang basura sa tubig ay nakakasama sa marine life." },
@@ -405,7 +405,7 @@
       { "icon": "users", "title": "Suportahan ang mga Lokal nang Patas", "body": "Bumili sa mga lokal na stall at igalang ang mga vendor. Bilang isang independiyenteng gabay, hindi kami nire-recommend ang mga tiyak na negosyo." },
       { "icon": "info", "title": "Manatiling Informed", "body": "Tingnan ang panahon, tide, at opisyal na advisory bago bumisita. Ang kondisyon sa Sulu Sea ay nagbabago araw-araw." }
     ],
-    "pledge": "Ang site na ito ay isang independiyenteng, non-profit na visitor guide. Hindi kami kumikita mula sa mga rekomendasyon at inililista ang mga serbisyo ayon sa uri, hindi ayon sa brand, upang panatilihing patas at kapaki-pakinabang ang impormasyon para sa lahat."
+    "pledge": "Ang site na ito ay isang independiyenteng gabay para sa mga bisita. Inililista namin ang mga serbisyo ayon sa uri upang madaling maihambing ang mga pagpipilian."
   },
   "weather": {
     "eyebrow": "Lokal na Panahon",
