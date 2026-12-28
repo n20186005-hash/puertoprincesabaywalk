@@ -1,0 +1,43 @@
+---
+import { routes } from '../data/travel-map-routes';
+
+interface Props {
+  title: string;
+  regions: string[];
+}
+const { title, regions } = Astro.props;
+const [north, sabang, tagabinet, ulugan, honda, city, santa] = regions;
+const trace = [
+  {line: 'M 97 297 L 74 296 L 51 296 L 62 272', stops: [[97,297],[74,296],[51,296],[62,272]]},
+  {line: 'M 209 48 C 194 35 169 41 152 65 L 175 51', stops: [[209,48],[152,65],[175,51]]},
+  {line: 'M 153 206 L 244 161 L 219 193 L 192 214 Z', stops: [[153,206],[244,161],[219,193],[192,214]]},
+  {line: 'M 96 221 L 104 241 L 115 260', stops: [[96,221],[104,241],[115,260]]},
+  {line: 'M 114 153 L 147 143 L 172 128', stops: [[114,153],[147,143],[172,128]]},
+];
+---
+<svg class="w-full h-auto max-w-[34rem] mx-auto" viewBox="0 0 280 320" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="278" height="318" rx="19" fill="#e5f1f1" stroke="#adc2c0" />
+  <path d="M35 316 Q36 293 57 278 Q72 265 81 241 L99 197 Q111 180 112 165 Q117 151 107 135 Q102 127 79 134 L68 120 Q101 105 113 108 Q120 112 126 105 Q132 87 128 72 L120 53 Q137 50 146 55 Q164 62 174 61 Q193 61 205 40 L223 36 Q227 53 213 76 Q204 91 201 122 Q187 150 169 173 Q151 193 156 212 Q177 230 157 244 L143 258 Q132 270 135 302 L128 318 Z" fill="#fff3d9" stroke="#b7b18f" stroke-width="1.3"/>
+  <path d="M192 212q8-5 13 2t-11 7z M213 190q9-7 13 1t-11 7z M236 158q9-7 14 2t-13 7z" fill="#fff3d9" stroke="#b7b18f"/>
+  <path d="M181 85l-8 13h16z M154 98l-8 13h16z M138 166l-7 12h15z" fill="#d6dec5" stroke="#9bab89"/>
+  <path d="M44 168q6-4 12 0m-25 9q6-4 12 0m176 70q6-4 12 0m9-12q6-4 12 0" fill="none" stroke="#a8c6c9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M27 47v-19m-5 7 5-7 5 7" fill="none" stroke="#223c49" stroke-width="1.6" stroke-linecap="round" />
+  <g fill="#223c49" font-size="14" font-weight="650" style="paint-order: stroke; stroke: #eaf3ed; stroke-width: 2.2px; stroke-linejoin: round">
+    <text x="27" y="21" text-anchor="middle">{north}</text>
+    <text x="149" y="30" text-anchor="middle">{sabang}</text>
+    <text x="190" y="113" text-anchor="middle">{tagabinet}</text>
+    <text x="54" y="110" text-anchor="middle">{ulugan}</text>
+    <text x="224" y="137" text-anchor="middle">{honda}</text>
+    <text x="8" y="252">{city}</text>
+    <text x="99" y="201" text-anchor="middle">{santa}</text>
+  </g>
+  {trace.map(({line, stops}, i) => (
+    <g fill={routes[i].color}>
+      <path d={line} fill="none" stroke={routes[i].color} stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4 4"/>
+      {stops.map(([x, y], j) => <g>
+        <circle cx={x} cy={y} r="10" stroke="#fffaf1" stroke-width="1.6"/>
+        <text x={x} y={y} fill="#fff" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700">{j + 1}</text>
+      </g>)}
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import GuideLanguages from '../../components/GuideLanguages.astro';
+import TravelRouteMap from '../../components/TravelRouteMap.astro';
+import { languagesList } from '../../i18n/ui';
+import { nearbyPlaces } from '../../data/nearby';
+import type { TopicLang } from '../../data/topics';
+import { mapCopy, itineraryLinks, officialLinks, officialNames } from '../../data/travel-map-copy';
+import { itineraryCopy, routes } from '../../data/travel-map-routes';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as TopicLang;
+const page = mapCopy[lang];
+const localeIndex = lang === 'fil' ? 1 : lang === 'zh' ? 2 : 0;
+const bySlug = new Map(nearbyPlaces.map(place => [place.slug, place]));
+const local = (text: Parameters<typeof itineraryCopy>[1]) => itineraryCopy(lang, text);
+const href = (slug: string) => `/${lang}/${slug}/`;
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faq.map(([name, text]) => ({
+    '@type': 'Question', name,
+    acceptedAnswer: { '@type': 'Answer', text },
+  })),
+};
+---
+<BaseLayout lang={lang} title={page.title} description={page.description} jsonLd={[faq]}>
+  <Header lang={lang} />
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+    <div class="mb-6"><GuideLanguages lang={lang} /></div>
+    <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{page.h1}</h1>
+    <p class="text-lg text-charcoal/80 max-w-3xl">{page.intro}</p>
+    <div class="grid sm:grid-cols-[3fr_2fr] items-start gap-5 my-8">
+      <figure class="min-w-0">
+        <TravelRouteMap title={page.mapTitle} regions={page.regions} />
+        <figcaption class="mt-3 text-sm text-charcoal/80">{page.mapCaption}</figcaption>
+      </figure>
+      <nav class="rounded-xl border border-charcoal/10 bg-white/70 px-4 py-4" aria-labelledby="route-nav">
+        <h2 id="route-nav" class="text-xl font-semibold">{page.routeNav}</h2>
+        <ul class="mt-2">
+          {routes.map(route => <li>
+            <a href={`#${route.id}`} class="flex min-h-12 items-center gap-3 text-ocean underline">
+              <span class="w-6 shrink-0 border-t-[3px] border-dashed" style={{ borderColor: route.color }} aria-hidden="true"></span>
+              {local(route.title)}
+            </a>
+          </li>)}
+        </ul>
+      </nav>
+    </div>
+
+    {routes.map(route => (
+      <section id={route.id} class="scroll-mt-28 rounded-xl border border-charcoal/10 bg-white/70 p-4 sm:p-6 my-6" aria-labelledby={`${route.id}-title`}>
+        <h2 id={`${route.id}-title`} class="text-2xl font-semibold">{local(route.title)}</h2>
+        <p class="mt-2 font-medium">{local(route.plan)}</p>
+        <ol class="mt-4 space-y-4">
+          {route.stops.map((stop, i) => {
+            const place = bySlug.get(stop.slug);
+            if (!place && !stop.name) throw new Error(`Missing linked stop: ${stop.slug}`);
+            const label = place ? place.copy[lang].name : local(stop.name!);
+            const target = place ? href(`nearby/${stop.slug}`)
+              : route.id === 'coast' ? officialLinks[2] : href('getting-there');
+            return <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3">
+              <span aria-hidden="true" class="mt-0.5 flex size-7 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: route.color }}>{i + 1}</span>
+              <div>
+                <h3 class="font-semibold"><a class="text-ocean underline" href={target}>{label}</a></h3>
+                <p class="mt-1 text-charcoal/85">{local(stop.visit)}</p>
+              </div>
+            </li>;
+          })}
+        </ol>
+        <p class="mt-4 border-t border-charcoal/10 pt-4 text-charcoal/85">{local(route.advice)}</p>
+      </section>
+    ))}
+
+    <section class="my-9" aria-labelledby="plan-tips">
+      <h2 id="plan-tips" class="text-2xl font-semibold">{page.tips}</h2>
+      <ul class="mt-3 list-disc space-y-3 pl-5">
+        {page.tipItems.map(tip => <li>{tip}</li>)}
+      </ul>
+      <ul class="mt-3 flex flex-wrap gap-x-5">
+        {itineraryLinks.map((slug, i) => <li><a href={href(slug)} class="inline-flex min-h-12 items-center text-ocean underline">{page.links[i]}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="my-9" aria-labelledby="map-faq">
+      <h2 id="map-faq" class="text-2xl font-semibold">{page.faqTitle}</h2>
+      <dl class="mt-3 space-y-4">
+        {page.faq.map(([question, answer]) => <div><dt class="font-semibold">{question}</dt><dd class="mt-1">{answer}</dd></div>)}
+      </dl>
+    </section>
+
+    <section aria-labelledby="map-sources">
+      <h2 id="map-sources" class="text-xl font-semibold">{page.sources}</h2>
+      <ul class="mt-2 space-y-2">
+        {officialLinks.map((link, i) => <li><a href={link} class="text-ocean underline">{officialNames[i][localeIndex]}</a></li>)}
+      </ul>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>
