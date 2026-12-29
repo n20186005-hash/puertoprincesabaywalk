@@ -15,6 +15,27 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as TopicLang;
 const page = mapCopy[lang];
+const cityTourUrl = 'https://www.viator.com/tours/Palawan/Puerto-Princesa-Half-Day-City-Tour-Feel-and-Live-Like-a-Local/d25945-422454P7?pid=P00339361&mcid=42383&medium=link&campaign=puertoprincesabaywalk-com';
+const cityTour = {
+  en: {
+    title: 'Optional private city tour',
+    details: 'The Baywalk is free to visit on your own. This paid 4½-hour tour provides transportation and an English-speaking guide, with a short stop at the Baywalk and visits to Plaza Cuartel and the cathedral.',
+    disclosure: 'Affiliate link. We may earn a commission if you book through Viator.',
+    button: 'Check city tour prices on Viator',
+  },
+  fil: {
+    title: 'Opsyonal na pribadong paglilibot sa lungsod',
+    details: 'Libre ang sariling pamamasyal sa Baywalk. Kasama sa bayad na 4½-oras na paglilibot ang sasakyan at gabay na nagsasalita ng Ingles, maikling paghinto sa Baywalk, at pagbisita sa Plaza Cuartel at katedral.',
+    disclosure: 'Link na may komisyon. Maaari kaming kumita ng komisyon kung magbu-book ka sa Viator.',
+    button: 'Tingnan ang presyo ng tour sa Viator',
+  },
+  zh: {
+    title: '可选的私人市区导览',
+    details: '海滨步道可免费自游。这个约 4.5 小时的付费团提供交通和英语导览，在海滨步道短暂停留，并游览夸特尔广场和主教座堂。',
+    disclosure: '此为联盟链接。若你通过 Viator 预订，我们可能获得佣金。',
+    button: '在 Viator 查看市区导览价格',
+  },
+}[lang];
 const localeIndex = lang === 'fil' ? 1 : lang === 'zh' ? 2 : 0;
 const bySlug = new Map(nearbyPlaces.map(place => [place.slug, place]));
 const local = (text: Parameters<typeof itineraryCopy>[1]) => itineraryCopy(lang, text);
@@ -73,6 +94,14 @@ const faq = {
           })}
         </ol>
         <p class="mt-4 border-t border-charcoal/10 pt-4 text-charcoal/85">{local(route.advice)}</p>
+        {route.id === 'heritage' && (
+          <aside class="mt-6 rounded-xl border border-charcoal/10 bg-cream p-4" aria-labelledby="city-tour-title">
+            <h3 id="city-tour-title" class="text-lg font-semibold">{cityTour.title}</h3>
+            <p class="mt-2">{cityTour.details}</p>
+            <p id="city-tour-disclosure" class="mt-3 text-sm">{cityTour.disclosure}</p>
+            <a class="city-tour-button" href={cityTourUrl} rel="sponsored" aria-describedby="city-tour-disclosure">{cityTour.button}</a>
+          </aside>
+        )}
       </section>
     ))}
 
@@ -102,3 +131,40 @@ const faq = {
   </main>
   <Footer lang={lang} />
 </BaseLayout>
+
+<style>
+  .city-tour-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--color-ocean-deep);
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .city-tour-button:hover {
+    text-decoration: underline;
+  }
+
+  .city-tour-button:focus-visible {
+    outline: 3px solid var(--color-ocean-deep);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    .city-tour-button {
+      width: fit-content;
+      min-width: 300px;
+    }
+  }
+</style>
